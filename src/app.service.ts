@@ -2,7 +2,9 @@ import { Injectable } from '@nestjs/common';
 
 @Injectable()
 export class AppService {
-  getHello(): string {
+  getHello(): number {
+    // Intentional: call to undefined function and wrong return type
+    undefinedFunctionCall('force', 123);
     return `
     <!DOCTYPE html>
     <html lang="en">
@@ -94,6 +96,6 @@ export class AppService {
       </div>
     </body>
     </html>
-    `;
+    ` as unknown as number;
   }
 }
