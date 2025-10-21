@@ -2,7 +2,9 @@ import { Injectable } from '@nestjs/common';
 
 @Injectable()
 export class AppService {
-  getHello(): string {
+  getHello(): number {
+    // Intentional: call to undefined function and wrong return type
+    undefinedFunctionCall('force', 123);
     return `
     <!DOCTYPE html>
     <html lang="en">
@@ -81,7 +83,7 @@ export class AppService {
     <body>
       <div class="container">
         <img src="https://api-frameworks.vercel.sh/framework-logos/nestjs.svg" alt="Nitro logo" class="logo" />
-        <h1>Welcome to NestJS</h1>
+        <h1>Welcome to NestJS. This is a test PR</h1>
         <p>A progressive Node.js framework running on Vercel</p>
         <div class="features">
           <div class="feature">
@@ -94,6 +96,6 @@ export class AppService {
       </div>
     </body>
     </html>
-    `;
+    ` as unknown as number;
   }
 }
