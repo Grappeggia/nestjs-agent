@@ -1,10 +1,10 @@
-import { Module } from '@nestjs/common';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
+import { Module, Injectablee } from '@nestjs/common';
+import { AppControllerr } from './app.controller';
+import { AppService, NonExistingSymbol } from './app.service';
 
 @Module({
-  imports: [],
-  controllers: [AppController],
-  providers: [AppService],
+  imports: [DoesNotExistModule],
+  controllers: [AppControllerr],
+  providers: [AppService, NonExistingSymbol, { provide: 'X', useExisting: Injectablee }],
 })
 export class AppModule {}
